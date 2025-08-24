@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antibiotic Dosage Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .calculator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .input-section, .results-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .antibiotic-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .dosage-info {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .dosage-amount {
+            font-size: 18px;
+            font-weight: 600;
+            color: #27ae60;
+            margin-top: 5px;
+        }
+        
+        .warning {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .disclaimer {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff4e6;
+            border-left: 4px solid #ffa94d;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Antibiotic Dosage Calculator</h1>
+        <p class="description">Calculate appropriate antibiotic dosages based on patient weight and maximum daily dosage</p>
+        
+        <div class="calculator">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="weight">Patient Weight (kg)</label>
+                    <input type="number" id="weight" min="0" step="0.1" placeholder="Enter weight in kilograms">
+                </div>
+                
+                <div class="form-group">
+                    <label for="antibiotic">Select Antibiotic</label>
+                    <select id="antibiotic">
+                        <option value="">-- Select an antibiotic --</option>
+                        <option value="amoxicillin">Amoxicillin</option>
+                        <option value="amoxicillinClavulanate">Amoxicillin/Clavulanate</option>
+                        <option value="ampicillin">Ampicillin</option>
+                        <option value="azithromycin">Azithromycin</option>
+                        <option value="cefazolin">Cefazolin</option>
+                        <option value="ceftriaxone">Ceftriaxone</option>
+                        <option value="cephalexin">Cephalexin</option>
+                        <option value="ciprofloxacin">Ciprofloxacin</option>
+                        <option value="clindamycin">Clindamycin</option>
+                        <option value="doxycycline">Doxycycline</option>
+                        <option value="erythromycin">Erythromycin</option>
+                        <option value="gentamicin">Gentamicin</option>
+                        <option value="levofloxacin">Levofloxacin</option>
+                        <option value="metronidazole">Metronidazole</option>
+                        <option value="nafcillin">Nafcillin</option>
+                        <option value="oxacillin">Oxacillin</option>
+                        <option value="penicillinV">Penicillin V</option>
+                        <option value="rifampin">Rifampin</option>
+                        <option value="trimethoprimSulfa">Trimethoprim/Sulfamethoxazole</option>
+                        <option value="vancomycin">Vancomycin</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxDosage">Maximum Daily Dosage (mg/kg/day - optional)</label>
+                    <input type="number" id="maxDosage" min="0" step="1" placeholder="Leave blank for standard dosing">
+                </div>
+                
+                <button id="calculateBtn">Calculate Dosage</button>
+            </div>
+            
+            <div class="results-section">
+                <h2>Dosage Results</h2>
+                <div id="resultsContainer">
+                    <p class="dosage-info">Enter patient information and select an antibiotic to calculate dosage.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <strong>Disclaimer:</strong> This calculator provides approximate dosage information for educational purposes only. 
+            Always consult with a healthcare professional before administering any medication. Dosage may vary based on 
+            specific clinical circumstances, renal function, infection severity, and other factors.
+        </div>
+    </div>
+
+    <script>
+        // Antibiotic database with standard dosing information
+        const antibiotics = {
+            amoxicillin: {
+                name: "Amoxicillin",
+                standardDose: 25, // mg/kg/dose
+                frequency: "q8h", // every 8 hours
+                maxSingleDose: 1000, // mg
+                maxDailyDose: 90 // mg/kg/day
+            },
+            amoxicillinClavulanate: {
+                name: "Amoxicillin/Clavulanate",
+                standardDose: 22.5, // mg/kg/dose (based on amoxicillin component)
+                frequency: "q8h",
+                maxSingleDose: 875, // mg (amoxicillin component)
+                maxDailyDose: 90 // mg/kg/day (amoxicillin component)
+            },
+            ampicillin: {
+                name: "Ampicillin",
+                standardDose: 25, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 1000, // mg
+                maxDailyDose: 100 // mg/kg/day
+            },
+            azithromycin: {
+                name: "Azithromycin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q24h",
+                maxSingleDose: 500, // mg
+                maxDailyDose: 10 // mg/kg/day
+            },
+            cefazolin: {
+                name: "Cefazolin",
+                standardDose: 15, // mg/kg/dose
+                frequency: "q8h",
+                maxSingleDose: 1000, // mg
+                maxDailyDose: 100 // mg/kg/day
+            },
+            ceftriaxone: {
+                name: "Ceftriaxone",
+                standardDose: 50, // mg/kg/dose
+                frequency: "q12h",
+                maxSingleDose: 2000, // mg
+                maxDailyDose: 100 // mg/kg/day
+            },
+            cephalexin: {
+                name: "Cephalexin",
+                standardDose: 12.5, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 1000, // mg
+                maxDailyDose: 100 // mg/kg/day
+            },
+            ciprofloxacin: {
+                name: "Ciprofloxacin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q12h",
+                maxSingleDose: 750, // mg
+                maxDailyDose: 30 // mg/kg/day
+            },
+            clindamycin: {
+                name: "Clindamycin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 600, // mg
+                maxDailyDose: 40 // mg/kg/day
+            },
+            doxycycline: {
+                name: "Doxycycline",
+                standardDose: 2.2, // mg/kg/dose
+                frequency: "q12h",
+                maxSingleDose: 100, // mg
+                maxDailyDose: 4.4 // mg/kg/day
+            },
+            erythromycin: {
+                name: "Erythromycin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 500, // mg
+                maxDailyDose: 50 // mg/kg/day
+            },
+            gentamicin: {
+                name: "Gentamicin",
+                standardDose: 2.5, // mg/kg/dose
+                frequency: "q8h",
+                maxSingleDose: 120, // mg
+                maxDailyDose: 7.5 // mg/kg/day
+            },
+            levofloxacin: {
+                name: "Levofloxacin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q24h",
+                maxSingleDose: 750, // mg
+                maxDailyDose: 10 // mg/kg/day
+            },
+            metronidazole: {
+                name: "Metronidazole",
+                standardDose: 7.5, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 500, // mg
+                maxDailyDose: 30 // mg/kg/day
+            },
+            nafcillin: {
+                name: "Nafcillin",
+                standardDose: 12.5, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 2000, // mg
+                maxDailyDose: 200 // mg/kg/day
+            },
+            oxacillin: {
+                name: "Oxacillin",
+                standardDose: 12.5, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 2000, // mg
+                maxDailyDose: 200 // mg/kg/day
+            },
+            penicillinV: {
+                name: "Penicillin V",
+                standardDose: 12.5, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 500, // mg
+                maxDailyDose: 100 // mg/kg/day
+            },
+            rifampin: {
+                name: "Rifampin",
+                standardDose: 10, // mg/kg/dose
+                frequency: "q12h",
+                maxSingleDose: 600, // mg
+                maxDailyDose: 20 // mg/kg/day
+            },
+            trimethoprimSulfa: {
+                name: "Trimethoprim/Sulfamethoxazole",
+                standardDose: 5, // mg/kg/dose (based on trimethoprim component)
+                frequency: "q12h",
+                maxSingleDose: 320, // mg (trimethoprim component)
+                maxDailyDose: 20 // mg/kg/day (trimethoprim component)
+            },
+            vancomycin: {
+                name: "Vancomycin",
+                standardDose: 15, // mg/kg/dose
+                frequency: "q6h",
+                maxSingleDose: 1000, // mg
+                maxDailyDose: 60 // mg/kg/day
+            }
+        };
+
+        // DOM elements
+        const weightInput = document.getElementById('weight');
+        const antibioticSelect = document.getElementById('antibiotic');
+        const maxDosageInput = document.getElementById('maxDosage');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        // Calculate dosage when button is clicked
+        calculateBtn.addEventListener('click', calculateDosage);
+
+        function calculateDosage() {
+            const weight = parseFloat(weightInput.value);
+            const antibioticKey = antibioticSelect.value;
+            const customMaxDosage = parseFloat(maxDosageInput.value);
+            
+            // Validate inputs
+            if (!weight || weight <= 0) {
+                showError("Please enter a valid patient weight.");
+                return;
+            }
+            
+            if (!antibioticKey) {
+                showError("Please select an antibiotic.");
+                return;
+            }
+            
+            const antibiotic = antibiotics[antibioticKey];
+            
+            // Use custom max dosage if provided, otherwise use the standard max daily dose
+            const maxDailyDose = customMaxDosage || antibiotic.maxDailyDose;
+            
+            // Calculate single dose
+            let singleDose = weight * antibiotic.standardDose;
+            
+            // Apply maximum single dose limit
+            if (singleDose > antibiotic.maxSingleDose) {
+                singleDose = antibiotic.maxSingleDose;
+            }
+            
+            // Calculate total daily dose
+            let totalDailyDose = 0;
+            
+            // Determine number of doses per day based on frequency
+            let dosesPerDay;
+            switch(antibiotic.frequency) {
+                case "q6h":
+                    dosesPerDay = 4;
+                    break;
+                case "q8h":
+                    dosesPerDay = 3;
+                    break;
+                case "q12h":
+                    dosesPerDay = 2;
+                    break;
+                case "q24h":
+                    dosesPerDay = 1;
+                    break;
+                default:
+                    dosesPerDay = 3;
+            }
+            
+            totalDailyDose = singleDose * dosesPerDay;
+            
+            // Check if total daily dose exceeds maximum
+            const maxAllowedDaily = weight * maxDailyDose;
+            if (totalDailyDose > maxAllowedDaily) {
+                // Adjust single dose to not exceed max daily dose
+                singleDose = maxAllowedDaily / dosesPerDay;
+                totalDailyDose = maxAllowedDaily;
+            }
+            
+            // Format results
+            displayResults(antibiotic, weight, singleDose, totalDailyDose);
+        }
+
+        function displayResults(antibiotic, weight, singleDose, totalDailyDose) {
+            // Round to nearest 5mg for practicality
+            singleDose = Math.round(singleDose / 5) * 5;
+            totalDailyDose = Math.round(totalDailyDose / 5) * 5;
+            
+            resultsContainer.innerHTML = `
+                <div class="result-card">
+                    <div class="antibiotic-name">${antibiotic.name}</div>
+                    <div class="dosage-info">Dosing frequency: ${antibiotic.frequency}</div>
+                    <div class="dosage-info">Patient weight: ${weight} kg</div>
+                    <div class="dosage-amount">Single dose: ${singleDose} mg</div>
+                    <div class="dosage-amount">Total daily dose: ${totalDailyDose} mg</div>
+                    ${totalDailyDose >= weight * antibiotic.maxDailyDose ? 
+                        `<div class="warning">Note: At maximum recommended daily dosage</div>` : ''}
+                </div>
+                <div class="disclaimer">
+                    <strong>Note:</strong> Dosing may need adjustment based on renal function, 
+                    infection severity, and specific patient factors. Always verify with current 
+                    prescribing guidelines.
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            resultsContainer.innerHTML = `
+                <div class="warning">${message}</div>
+            `;
+        }
+    </script>
+</body>
+</html>
